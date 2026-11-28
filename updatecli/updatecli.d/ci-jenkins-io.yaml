@@ -18,22 +18,26 @@ sources:
     kind: json
     spec:
       file: https://reports.jenkins.io/jenkins-infra-data-reports/aws-sponsorship.json
-      key: .aws\.ci\.jenkins\.io.artifacts_manager.s3_bucket_name
+      engine: dasel/v3
+      key: '$this["aws.ci.jenkins.io"].artifacts_manager.s3_bucket_name'
   containerAgentsVolume:
     kind: json
     spec:
       file: https://reports.jenkins.io/jenkins-infra-data-reports/aws-sponsorship.json
-      key: .aws\.ci\.jenkins\.io.agents_kubernetes_clusters.cijenkinsio\-agents\-2.agents_namespaces.jenkins\-agents.maven_cache_pvc
+      engine: dasel/v3
+      key: '$this["aws.ci.jenkins.io"].agents_kubernetes_clusters["cijenkinsio-agents-2"].agents_namespaces["jenkins-agents"].maven_cache_pvc'
   containerAgentsNonSpotVolume:
     kind: json
     spec:
       file: https://reports.jenkins.io/jenkins-infra-data-reports/aws-sponsorship.json
-      key: .aws\.ci\.jenkins\.io.agents_kubernetes_clusters.cijenkinsio\-agents\-2.agents_namespaces.jenkins\-agents\-nonspot.maven_cache_pvc
+      engine: dasel/v3
+      key: '$this["aws.ci.jenkins.io"].agents_kubernetes_clusters["cijenkinsio-agents-2"].agents_namespaces["jenkins-agents-nonspot"].maven_cache_pvc'
   containerAgentsBOMVolume:
     kind: json
     spec:
       file: https://reports.jenkins.io/jenkins-infra-data-reports/aws-sponsorship.json
-      key: .aws\.ci\.jenkins\.io.agents_kubernetes_clusters.cijenkinsio\-agents\-2.agents_namespaces.jenkins\-agents\-bom.maven_cache_pvc
+      engine: dasel/v3
+      key: '$this["aws.ci.jenkins.io"].agents_kubernetes_clusters["cijenkinsio-agents-2"].agents_namespaces["jenkins-agents-bom"].maven_cache_pvc'
 
 targets:
   setArtifactManagerBucketName:
