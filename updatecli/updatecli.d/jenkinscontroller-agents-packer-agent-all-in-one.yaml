@@ -25,21 +25,21 @@ sources:
 
   getLatestInboundAllInOneContainerImageX86:
     kind: dockerdigest
-    name: Get digest of the jenkinsciinfra/jenkins-agent-ubuntu-22.04 image
+    name: Get digest of the jenkinsciinfra/jenkins-agent-ubuntu-26.04 image
     dependson:
       - packerImageVersion
     spec:
-      image: "jenkinsciinfra/jenkins-agent-ubuntu-22.04"
+      image: "jenkinsciinfra/jenkins-agent-ubuntu-26.04"
       tag: '{{ source "packerImageVersion"}}'
       architecture: amd64
 
   getLatestInboundAllInOneContainerImageARM:
       kind: dockerdigest
-      name: Get digest of the jenkinsciinfra/jenkins-agent-ubuntu-22.04 image
+      name: Get digest of the jenkinsciinfra/jenkins-agent-ubuntu-26.04 image
       dependson:
         - packerImageVersion
       spec:
-        image: "jenkinsciinfra/jenkins-agent-ubuntu-22.04"
+        image: "jenkinsciinfra/jenkins-agent-ubuntu-26.04"
         tag: '{{ source "packerImageVersion"}}'
         architecture: arm64
 
@@ -62,13 +62,13 @@ targets:
     scmid: default
   setInboundAllInOneContainerImage:
     sourceid: getLatestInboundAllInOneContainerImageX86
-    name: Bump container agent image jenkinsciinfra/jenkins-agent-ubuntu-22.04 (AllInOne) for x86
+    name: Bump container agent image jenkinsciinfra/jenkins-agent-ubuntu-26.04 (AllInOne) for x86
     kind: yaml
     spec:
       file: hieradata/common.yaml
       key: $.profile::jenkinscontroller::jcasc.agent_images.container_images.jnlp-maven-all-in-one
     transformers:
-      - addprefix: "jenkinsciinfra/jenkins-agent-ubuntu-22.04:"
+      - addprefix: "jenkinsciinfra/jenkins-agent-ubuntu-26.04:"
     scmid: default
 
 actions:

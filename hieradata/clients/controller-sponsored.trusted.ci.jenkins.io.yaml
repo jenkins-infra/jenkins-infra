@@ -120,10 +120,10 @@ profile::jenkinscontroller::jcasc:
           mavenCacheFileshareURL: https://cacheeastus2.file.core.windows.net/cache-east-us-2
       agent_definitions:
         - name: "ubuntu-22-amd64-maven-11"
-          description: "Ubuntu 22.04 LTS x86_64 with JDK11 set as default java CLI"
-          imageDefinition: jenkins-agent-ubuntu-22.04-amd64
+          description: "Ubuntu 26.04 LTS x86_64 with JDK11 set as default java CLI"
+          imageDefinition: jenkins-agent-ubuntu-26.04-amd64
           os: "ubuntu"
-          os_version: "22.04"
+          os_version: "26.04"
           launcher: "ssh"
           javaHome: "/opt/jdk-11"
           instanceType: Standard_D8ads_v7 # 8 vCPUS / 32 Gb
@@ -145,10 +145,10 @@ profile::jenkinscontroller::jcasc:
           credentialsId: "azure-jenkins-user"
           usePrivateIP: true
         - name: "ubuntu-22-amd64-maven-17"
-          description: "Ubuntu 22.04 LTS x86_64 with JDK17 set as default java CLI"
-          imageDefinition: jenkins-agent-ubuntu-22.04-amd64
+          description: "Ubuntu 26.04 LTS x86_64 with JDK17 set as default java CLI"
+          imageDefinition: jenkins-agent-ubuntu-26.04-amd64
           os: "ubuntu"
-          os_version: "22.04"
+          os_version: "26.04"
           launcher: "ssh"
           instanceType: Standard_D8ads_v7 # 8 vCPUS / 32 Gb
           ephemeralOSDisk: true
@@ -165,10 +165,10 @@ profile::jenkinscontroller::jcasc:
           credentialsId: "azure-jenkins-user"
           usePrivateIP: true
         - name: "ubuntu-22-amd64-maven-21"
-          description: "Ubuntu 22.04 LTS x86_64 with JDK21 set as default java CLI"
-          imageDefinition: jenkins-agent-ubuntu-22.04-amd64
+          description: "Ubuntu 26.04 LTS x86_64 with JDK21 set as default java CLI"
+          imageDefinition: jenkins-agent-ubuntu-26.04-amd64
           os: "ubuntu"
-          os_version: "22.04"
+          os_version: "26.04"
           launcher: "ssh"
           instanceType: Standard_D8ads_v7 # 8 vCPUS / 32 Gb
           ephemeralOSDisk: true
@@ -185,10 +185,10 @@ profile::jenkinscontroller::jcasc:
           credentialsId: "azure-jenkins-user"
           usePrivateIP: true
         - name: "ubuntu-22-arm64-maven-21"
-          description: "Ubuntu 22.04 LTS arm64 with JDK21 set as default java CLI"
-          imageDefinition: jenkins-agent-ubuntu-22.04-arm64
+          description: "Ubuntu 26.04 LTS arm64 with JDK21 set as default java CLI"
+          imageDefinition: jenkins-agent-ubuntu-26.04-arm64
           os: "ubuntu"
-          os_version: "22.04"
+          os_version: "26.04"
           launcher: "ssh"
           instanceType: Standard_D8pds_v6 # 8 vCPUS / 32 Gb
           ephemeralOSDisk: true
@@ -204,10 +204,10 @@ profile::jenkinscontroller::jcasc:
           credentialsId: "azure-jenkins-user"
           usePrivateIP: true
         - name: "ubuntu-22-amd64-maven-25"
-          description: "Ubuntu 22.04 LTS x86_64 with JDK25 set as default java CLI"
-          imageDefinition: jenkins-agent-ubuntu-22.04-amd64
+          description: "Ubuntu 26.04 LTS x86_64 with JDK25 set as default java CLI"
+          imageDefinition: jenkins-agent-ubuntu-26.04-amd64
           os: "ubuntu"
-          os_version: "22.04"
+          os_version: "26.04"
           launcher: "ssh"
           instanceType: Standard_D8ads_v7 # 8 vCPUS / 32 Gb
           ephemeralOSDisk: true
