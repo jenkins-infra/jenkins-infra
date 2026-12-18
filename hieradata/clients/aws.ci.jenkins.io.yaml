@@ -371,7 +371,7 @@ profile::jenkinscontroller::jcasc:
           customLabels: windows-infratest
         - customName: "infratest"
           os: ubuntu
-          osVersion: 22.04
+          osVersion: 26.04
           jdks: [21]
           pricingTypes: ["spot"]
           maxSize: 5
@@ -379,7 +379,7 @@ profile::jenkinscontroller::jcasc:
           autoDefaultOSLabel: false
           customLabels: ubuntu-infratest
         - os: ubuntu
-          osVersion: 22.04
+          osVersion: 26.04
           jdks: [21]
           pricingTypes: ["spot", "ondemand"]
           maxSize: 50
@@ -387,7 +387,7 @@ profile::jenkinscontroller::jcasc:
           autoMavenLabels: false
           customLabels: linux-amd64 docker vm linux amd64
         - os: ubuntu
-          osVersion: 22.04
+          osVersion: 26.04
           architecture: arm64
           jdks: [21]
           pricingTypes: ["spot"]
@@ -397,7 +397,7 @@ profile::jenkinscontroller::jcasc:
           customLabels: arm64docker arm64linux linux-arm64
         - customName: "highmem"
           os: ubuntu
-          osVersion: 22.04
+          osVersion: 26.04
           jdks: [21]
           pricingTypes: ["spot", "ondemand"]
           maxSize: 50

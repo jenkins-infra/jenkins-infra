@@ -164,7 +164,7 @@ profile::jenkinscontroller::jcasc:
           customLabels: windows-infratest
         - customName: "infratest"
           os: ubuntu
-          osVersion: 22.04
+          osVersion: 26.04
           jdks: [21]
           pricingTypes: ["spot"]
           maxSize: 5
@@ -172,7 +172,7 @@ profile::jenkinscontroller::jcasc:
           autoDefaultOSLabel: false
           customLabels: linux-infratest
         - os: ubuntu
-          osVersion: 22.04
+          osVersion: 26.04
           jdks: [21]
           pricingTypes: ["spot", "ondemand"]
           maxSize: 50
@@ -180,7 +180,7 @@ profile::jenkinscontroller::jcasc:
           autoMavenLabels: false
           customLabels: linux-amd64 docker vm linux amd64
         - os: ubuntu
-          osVersion: 22.04
+          osVersion: 26.04
           architecture: arm64
           jdks: [21]
           pricingTypes: ["spot"]
@@ -190,7 +190,7 @@ profile::jenkinscontroller::jcasc:
           customLabels: arm64docker arm64linux linux-arm64
         - customName: "highmem"
           os: ubuntu
-          osVersion: 22.04
+          osVersion: 26.04
           jdks: [21]
           pricingTypes: ["spot", "ondemand"]
           maxSize: 50
@@ -306,10 +306,10 @@ profile::jenkinscontroller::jcasc:
           mavenCacheFileshareURL: https://cacheswedencentral.file.core.windows.net/cache-sweden-central
       agent_definitions:
         - name: "ubuntu-22-inbound"
-          description: "Ubuntu 22.04 LTS"
-          imageDefinition: jenkins-agent-ubuntu-22.04-amd64
+          description: "Ubuntu 26.04 LTS"
+          imageDefinition: jenkins-agent-ubuntu-26.04-amd64
           os: "ubuntu"
-          os_version: "22.04"
+          os_version: "26.04"
           launcher: "inbound"
           instanceType: Standard_D4ads_v7 # 4 vCPUS / 16 Gb / Max 150 Gb local storage
           ephemeralOSDisk: true
@@ -324,10 +324,10 @@ profile::jenkinscontroller::jcasc:
           usePrivateIP: true
           spot: true
         - name: "ubuntu-22-amd64-maven17"
-          description: "Ubuntu 22.04 LTS with JDK17 set as default java CLI"
-          imageDefinition: jenkins-agent-ubuntu-22.04-amd64
+          description: "Ubuntu 26.04 LTS with JDK17 set as default java CLI"
+          imageDefinition: jenkins-agent-ubuntu-26.04-amd64
           os: "ubuntu"
-          os_version: "22.04"
+          os_version: "26.04"
           launcher: "inbound"
           instanceType: Standard_D4ads_v7 # 4 vCPUS / 16 Gb / Max 150 Gb local storage
           ephemeralOSDisk: true
@@ -341,10 +341,10 @@ profile::jenkinscontroller::jcasc:
           usePrivateIP: true
           spot: true
         - name: "ubuntu-22-amd64-maven21"
-          description: "Ubuntu 22.04 LTS with JDK21 set as default java CLI"
-          imageDefinition: jenkins-agent-ubuntu-22.04-amd64
+          description: "Ubuntu 26.04 LTS with JDK21 set as default java CLI"
+          imageDefinition: jenkins-agent-ubuntu-26.04-amd64
           os: "ubuntu"
-          os_version: "22.04"
+          os_version: "26.04"
           launcher: "inbound"
           instanceType: Standard_D4ads_v7 # 4 vCPUS / 16 Gb / Max 150 Gb local storage
           ephemeralOSDisk: true
@@ -358,10 +358,10 @@ profile::jenkinscontroller::jcasc:
           usePrivateIP: true
           spot: true
         - name: "ubuntu-22-arm64-ssh"
-          description: "Ubuntu 22.04 LTS ARM64"
-          imageDefinition: jenkins-agent-ubuntu-22.04-arm64
+          description: "Ubuntu 26.04 LTS ARM64"
+          imageDefinition: jenkins-agent-ubuntu-26.04-arm64
           os: "ubuntu"
-          os_version: "22.04"
+          os_version: "26.04"
           launcher: "ssh"
           instanceType: Standard_D4pds_v7 # 4 vCPUS / 16 Gb / Max 150 Gb local storage
           ephemeralOSDisk: true
