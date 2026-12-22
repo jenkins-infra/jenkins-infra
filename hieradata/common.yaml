@@ -235,7 +235,7 @@ profile::jenkinscontroller::jcasc:
       subscription_id: 1e7d5219-acbc-4495-8629-bdbb22e9b3ed
     container_images:
       # All in one image (same as VM templates; amd64)
-      jnlp-maven-all-in-one: jenkinsciinfra/jenkins-agent-ubuntu-26.04:2.171.2@sha256:70c1e949ac8648642cfd462562aeb6f93a3e89522a028dcaa9ca0964d506d575
+      jnlp-maven-all-in-one: jenkinsciinfra/jenkins-agent-ubuntu-26.04:3.1.0@sha256:ba01e0c26cc43b878f134ca3a0b77e8b00ee1ae4e4dea3015158088f3bc4ca65
       jnlp-packaging: jenkinsciinfra/packaging:latest
   tools_default_versions:
     jdk21:
