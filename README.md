@@ -25,12 +25,13 @@ A non exhaustive list of services is available [here](https://jenkins.io/project
 
 All containerized services are stored in separate repositories ([Plugin Site](https://plugins.jenkins.io/), [IRC Bot](https://jenkins.io/projects/infrastructure/ircbot/), etc.).
 They have their own release cycles and maintainers.
-This repo just manages and configures the deployments.
+Most of them run in Kubernetes and are deployed from [jenkins-infra/kubernetes-management](https://github.com/jenkins-infra/kubernetes-management).
+This repository only deploys the containers running on virtual machines, such as OpenVPN.
 
 * See [this page](https://jenkins.io/projects/infrastructure/#services) for service repository links.
 * Service images are hosted inside the [jenkinsciinfra DockerHub account](https://hub.docker.com/r/jenkinsciinfra/).
 * Usually there is a Continuous Delivery pipeline configured for services inside their repositories.
-* Image versions are defined in the [hieradata/common.yaml](./hieradata/common.yaml) file by the `*:image_tag` variables.
+* Image versions of the containers deployed from this repository are defined in [hieradata](./hieradata) by the `*image_tag` and `*docker_tag` variables.
   Services can be updated by submitting a pull request with the version update.
 
 ### Editing secrets
@@ -51,14 +52,14 @@ All the secrets are encrypted within the repository using [eyaml](https://github
   * `sh` has never been tested, neither Windows Cygwin Shell (but WSL is ok).
 * The command line `yq` in version 4.x is needed
 
-You can **always** check the Docker image that ci.jenkins.io uses to run the test harness for this project at <https://github.com/jenkins-infra/docker-inbound-agents/blob/main/ruby/Dockerfile> (Jenkins agent labelled with `ruby`).
+ci.jenkins.io runs the test harness for this project on an agent labelled `linux-amd64-docker` (see the [Jenkinsfile](./Jenkinsfile)), built from [jenkins-infra/packer-images](https://github.com/jenkins-infra/packer-images).
 
 ### Install Local Dependencies
 
 Run the script `./scripts/setupgems.sh` to ensure that all the local dependencies are ready for local development, including:
 
 * Ruby Gems managed by `bundler` (through `Gemfile` and `Gemfile.lock`) to ensure development tools are available through `bundle exec <tool>` commands
-* Puppet modules retrieved from `./Puppetfile` and installed to `./modules`
+* Puppet modules retrieved from `./Puppetfile` and installed to `./spec/fixtures/modules`
 * Unit Tests fixtures generated from `./Puppetfile` into `.fixtures.yml` but also other locations in `./spec/`
 
 ### Vagrant-based testing
@@ -125,8 +126,8 @@ When a infra project team member is happy with the code in your pull request, th
 ## Installing agents
 
 For installing agents refer to the [installing
-agents](http://docs.puppetlabs.com/pe/latest/install_agents.html) section of
-the PuppetLabs documentation.
+agents](https://www.puppet.com/docs/pe/2019.8/installing_agents.html) section of
+the Puppet Enterprise documentation.
 
 ## Adding a new branch/environment
 
