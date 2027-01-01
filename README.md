@@ -9,7 +9,7 @@ A non exhaustive list of services is available [here](https://jenkins.io/project
 
 ### Implementation notes
 
-* The services are managed [r10k](https://github.com/adrienthebo/r10k) and Puppet,
+* The services are managed [r10k](https://github.com/puppetlabs/r10k) and Puppet,
   configuration files are available inside this repository.
 * There are multiple types of service deployments:
   * The majority of services run as containers inside Kubernetes, and are NOT managed here (ref. jenkins-infra/charts)
@@ -74,7 +74,7 @@ But this serverspec with Vagrant uses deprecated (and not maintained anymore) co
 
 Proposal for the future:
 
-* Switch to [Goss](https://github.com/aelsabbahy/goss) as it can also be used for [Docker with the `dgoss` wrapper](https://github.com/aelsabbahy/goss/tree/master/extras/dgoss) and provides automatic adding tests
+* Switch to [Goss](https://github.com/goss-org/goss) as it can also be used for [Docker with the `dgoss` wrapper](https://github.com/goss-org/goss/tree/master/extras/dgoss) and provides automatic adding tests
 * ServerSpec V2 executed through `vagrant ssh` (but requires updating ruby dependencies + find a way to run serverspec within the VM instead of outside)
 
 ##### Pre-requisites for Vagrant
